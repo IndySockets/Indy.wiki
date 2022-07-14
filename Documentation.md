@@ -6,7 +6,7 @@ Archives of Indy's online documentation are also available:
 
 Indy 9
 
-- http://e-iter.net/Knowledge/Indy9/
+- http://e-iter.net/Knowledge/Indy9/ (click on the `Index` at the top of the page)
 
 Indy 10
 
