@@ -144,7 +144,7 @@ There are batch files with the name, `Fullc_<version>.bat` in the `lib` folder f
 
 ### Free Pascal
 
-Installing Indy for Free Pascal is best handled by Lazarus' Online Package Manager, or OPM. Indy has been included in the OPM since Lazarus 1.8 and can thus be installed with a single click instead of manually downloading and compiling yourself. However, if you need to, the instructions for doing so are listed at [wiki.freepascal.org](https://wiki.freepascal.org/Indy_with_Lazarus).
+Installing Indy for Free Pascal is best handled by Lazarus' [Online Package Manager](https://wiki.freepascal.org/Online_Package_Manager), or OPM. Indy has been included in the OPM since Lazarus 1.8 and can thus be installed with a single click instead of manually downloading and compiling yourself. However, if you need to, the instructions for doing so are listed at [wiki.freepascal.org](https://wiki.freepascal.org/Indy_with_Lazarus).
 
 ### Delphi
 
