@@ -1,8 +1,16 @@
-## Uninstalling the default Indy library from Borland/Embarcadero IDEs
+## Uninstalling the default Indy library from Delphi/C++Builder/RADStudio IDEs
 
-When installing a Delphi, C++Builder, or RAD Studio IDE, the Indy library is pre-installed automatically. However, it usually won't be the absolute latest version, as this repository is constantly being updated. To upgrade to the latest code, you first need to uninstall the default version of Indy (the goal is to someday have this process automated, but for now these steps must be done manually).
+When installing the IDE, the Indy library is pre-installed automatically. However, it usually won't be the absolute latest version, as this repository is constantly being updated. To upgrade to the latest code, you first need to uninstall the default version of Indy.
 
-To fully uninstall the default Indy library, you will need to know a little about your IDE and where files are located. 
+### Automated uninstall ###
+
+In Indy's repository, the `\Lib` source folder contains command-line `Clean_<version>.cmd` scripts for removing the default Indy installation from the IDE.  Simply execute the appropriate script for your IDE version (with elevated privileges, of course), and the pre-installed binaries will be deleted automatically.
+
+Currently only XE3 – 11.0 Alexandria are supported.  Older versions may come at a later time.
+
+### Manual uninstall ###
+
+To fully uninstall the default Indy library manually, you will need to know a little about your IDE and where files are located. 
 
 ### IDE Installation Path
 
@@ -130,15 +138,15 @@ WARNING: Be careful when using wildcards and deleting files; remove ONLY files r
 * \lib\android64\release\Indy*.dcp
 * \lib\android64\release\Indy*.o
 
-You may note that the Indy source code that comes with the IDE is still there; you can rename it, remove it, or just leave it there -- it won't cause any problems. However, you should make sure those source folders are removed from the IDE's Search path -- you don't want to inadvertently pull up the wrong version of the Indy source once you have a newer version installed elsewhere.
-
 ## Get the latest Indy source
 
-With the default Indy library files safely removed, get the latest code from GitHub. The easiest way is to `git clone` the library to a new folder; that way you can easily keep the library updated later as bug fixes and enhancements are made.
+With either automated or manual uninstall, you may notice that the Indy source code that comes with the IDE is still there; you can rename it, remove it, or just leave it there -- it won't cause any problems. However, you should make sure those source folders are removed from the IDE's Search path -- you don't want to inadvertently pull up the wrong version of the Indy source once you have a newer version installed elsewhere.
+
+With the default Indy library files safely removed from the IDE, get the latest code from GitHub. The easiest way is to `git clone` the library to a new folder; that way you can easily keep the library updated later as bug fixes and enhancements are made.
 
 ## Build and Install
 
-For Borland/Embarcadero IDEs, the packages and project groups are named after the [Compiler Package Version](https://docwiki.embarcadero.com/RADStudio/en/Compiler_Versions). For example, RAD Studio 10.2 Tokyo's Package Version is 250, so you would load the `Indy250.groupproj` project group; for XE, you'd load `Indy150.groupproj`.
+For Delphi/C++Builder/RADStudio IDEs, the packages and project groups are named after the [Compiler Package Version](https://docwiki.embarcadero.com/RADStudio/en/Compiler_Versions). For example, RAD Studio 10.2 Tokyo's Package Version is 250, so you would load the `Indy250.groupproj` project group; for XE, you'd load `Indy150.groupproj`.
 
 _Note: this naming convention will be changed in Indy 11 to drop the version numbers from the package names!_
 
