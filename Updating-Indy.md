@@ -144,6 +144,8 @@ With either automated or manual uninstall, you may notice that the Indy source c
 
 With the default Indy library files safely removed from the IDE, get the latest code from GitHub. The easiest way is to `git clone` the library to a new folder; that way you can easily keep the library updated later as bug fixes and enhancements are made.
 
+**NOTE FOR DELPHI/C++BUILDER 5 USERS ONLY**: DO NOT use the code in the `master` branch. There are some nasty bugs in the Delphi 5 compiler (ie, stack corruption, IDE crashes) which require some ugly workarounds in Indy, which are not included in the `master` branch to keep its code clean.  Use the code in the `Delphi5-workaround` branch instead.  The bugs were fixed in Delphi/C++Builder 6.  If the `Delphi5-workaround` branch hasn't been updated from the latest `master` branch for awhile, please contact the Indy team, or submit a Pull Request.
+
 ## Build and Install
 
 For Delphi/C++Builder/RADStudio IDEs, the packages and project groups are named after the [Compiler Package Version](https://docwiki.embarcadero.com/RADStudio/en/Compiler_Versions). For example, RAD Studio 10.2 Tokyo's Package Version is 250, so you would load the `Indy250.groupproj` project group; for XE, you'd load `Indy150.groupproj`.
