@@ -1,1 +1,0 @@
-BruteForce Hotmail Attack python3 Brute_Force.py -t K.rad1111@hotmail.com -l File_list  python3 Brute_Force.py -t k.rad1111@hotmail.com -p Password_Single
