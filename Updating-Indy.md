@@ -2,6 +2,8 @@
 
 When installing the IDE, the Indy library is pre-installed automatically. However, it usually won't be the absolute latest version, as this repository is constantly being updated. To upgrade to the latest code, you first need to uninstall the default version of Indy.
 
+_Note: Please read the [Important Notes](#important-notes) section before continuing!_
+
 ### Automated uninstall ###
 
 In Indy's repository, the `\Lib` source folder contains command-line `Clean_<version>.cmd` scripts for removing the default Indy installation from the IDE.  Simply execute the appropriate script for your IDE version (with elevated privileges, of course), and the pre-installed binaries will be deleted automatically.
@@ -152,6 +154,10 @@ For Delphi/C++Builder/RADStudio IDEs, the packages and project groups are named 
 
 _Note: this naming convention will be changed in Indy 11 to drop the version numbers from the package names!_
 
+_Note: the **SuperCore** package is very outdated and not currently usable. Don't even try to compile or install it, it will not work._
+
+_Note: There was no Delphi/C++Builder **v13**, so do not use the `Indy...130` packages.  For **D/CB/RAD 2009**, use the `Indy...120` packages. For **D/CB/RAD 2010**, use the `Indy...140` packages._
+
 ### Delphi/RAD Studio
 
 Select the project group in Indy's `\Lib` folder corresponding to your version of Delphi. You can then build and install the packages using the IDE's Project Manager.
@@ -169,46 +175,6 @@ NOTE: It is recommended to read the comments in the batch file before you begin.
 Lazarus 1.8 and later has a built-in [Online Package Manager](https://wiki.freepascal.org/Online_Package_Manager). Indy has been included in the OPM, and thus can be installed into Lazarus with a single click, instead of having to manually download, compile, and install Indy yourself.
 
 However, if you need to, the instructions for compiling Indy for FreePascal are available at https://wiki.freepascal.org/Indy_with_Lazarus.
-
-### Important Notes
-
-#### SuperCore
-
-The **SuperCore** package is very outdated and not currently usable. Don't even try to compile or install it, it will not work.
-
-#### No v13 for Borland/Embarcadero IDEs
-
- There was no Delphi/C++Builder **v13**, so do not use the `Indy...130` packages.  For **D/CB/RAD 2009**, use the `Indy...120` packages. For **D/CB/RAD 2010**, use the `Indy...140` packages.
-
-#### Delphi/C++Builder/RADStudio 2009-XE
-
-Embarcadero's DataSnap framework is compiled against the Indy 10 packages that ship with the IDE. Installing a new version of Indy will render DataSnap unusable, as it will not be able to load the Indy packages anymore, and DataSnap cannot be recompiled by end users.  If you need to use DataSnap, then you will need to maintain the original Indy 10 packages for use in DataSnap projects.  You can use a separate installation of Indy 10 for non-DataSnap projects.  This was addressed by Embarcadero in **D/CB/RAD XE2** so Indy 10 upgrades and DataSnap can co-exist.
-
-#### Delphi/C++Builder/RADStudio XE2
-
-Up to, and including, **Update 3**, an erroneous dependency on Indy has been identified in Embarcadero's `dclnet160.bpl` package.  Installing a new version of Indy will cause this package to fail to load correctly in the IDE, preventing all contained components (such as `THTTPRIO`, `TXMLDocument`, `TWeb*Dispatcher`, `T*Producer`, `TTcp*`, `TUdp*`), as well as Wizards and Property Editors for them, from appearing at design-time.  The run-time components can still be instantiated dynamically in your run-time code, though!  Embarcadero is aware of the problem, and has already fixed the problem for XE3.  Removing the dependency causes an interface change in `dclnet.dcp`, and Embarcadero does not normally release interface changes in product Updates, however the change is internal to Embarcadero's code only and should not effect end users, so Embarcadero may have included the fix in an XE2 Update.
-
-#### Delphi/C++Builder/RADStudio XE2 Update 4
-
-The `DCLIPINDYIMPL160.BPL` package has a link to Indy's `IdHeaderCoderUTF` unit, which does not exist in Indy anymore and was replaced with the `IdHeaderCoderIndy` unit.  Installing a newer version of Indy will cause a linker error in this package.  According to Embarcadero, this package is the only design-time package that should require rebuilding after upgrading Indy with any kind of interface changes or unit list changes.  The source for this package is provided in XE2, users can find it under `$(BDS)\source\indy\implementation`.
-
-**Update**: interface changes have been made to Indy since XE2's release, so Embarcadero's `IndyPeerImpl.pas` unit in this version will no longer compile as-is.  Have a look at this discussion for some of the issues you may run into and how to work around them: http://www.codenewsfast.com/cnf/thread/0/permalink.thr-ng1921q9564, in particular this reply: http://www.codenewsfast.com/cnf/article/1430996872/permalink.art-ng1921q9582.
-
-#### Delphi/C++Builder/RADStudio XE3
-
-Embarcadero changed the signature of the `TIdUDPServer.OnUDPRead` event in the bundled copy of Indy 10.  This was done in an attempt to address a slew of related Quality Central bug reports (#88816, #89298, #89662, #92067, #93672, #94969, #97943, #99863, #103088, #104825), to allow the Delphi compiler to generate RTTI that allows the IDE to produce an event handler that is compatible with both Delphi and C++Builder without errors, and without requiring additional RTL/compiler changes (which are actually needed to solve the root cause of the original errors).  Specifically, the `AData` parameter of the `OnUDPRead` event was changed from a Dynamic Array to an Open Array.  Consequently, the parameter signature is now different, which means that pre-existing user code that uses the `OnUDPRead` event in earlier D/CB/RAD versions will no longer work correctly without being updated accordingly.  This change was NOT approved by the Indy development team, and Embarcadero did NOT apply their change to other areas of Indy that are affected by the same issue, such as the `TIdTelnet.OnDataAvailable` and `IdIPMCastClient.OnIPMCastRead` events.  To maintain a single codebase, these changes have been merged into subsequent releases of Indy 10.
-
-**Update**: this was corrected in XE4, allowing the `AData` parameter to be changed back into a dynamic array.
-
-#### Delphi/C++Builder/RADStudio XE3 and later
-
-Embarcadero's Metropolis UI LiveTile framework is compiled against the Indy 10 packages that ship with the IDE.  Installing a new version of Indy will render LiveTiles unusable, as it will not be able to load the Indy packages anymore, and LiveTiles cannot be recompiled by end users.  If you need to use LiveTiles then you will need to maintain the original Indy 10 packages for use in LiveTile projects.  You can use a separate installation of Indy 10 for non-LiveTile projects.  This has not been addressed by Embarcadero yet so Indy 10 upgrades and LiveTiles can co-exist.
-
-There have been some reports that when compiling Indy for XE3, the compiler may complain about missing `.OTARES` files.  This is caused by a `{$R *.otares}` statement in the `.DPK` files.  The files that are checked in to Indy's repo do not contain this statement, but apparently the compiler may decide to insert it on its own.  If this happens, just remove the statement and recompile again.  Indy does not use `.OTARES` files.  They are generated by the IDE when it encounters unknown resources while upgrading a project from an older IDE version.
-
-#### Delphi/C++Builder/RADStudio 10.1 Berlin and later
-
-Embarcadero's LivePreview and EMSEdge frameworks are compiled against the Indy 10 packages that ship with the IDE. Installing a new version of Indy will render LivePreview/EMSEdge unusable, as they will not be able to load the Indy packages anymore, and they cannot be recompiled by end users.  If you need to use LivePreview/EMSEdge, then you will need to maintain the original Indy 10 packages for use in LivePreview/EMSEdge projects.  You can use a separate installation of Indy 10 for non-LivePreview/EMSEdge projects.  This has not been addressed by Embarcadero yet so Indy 10 upgrades and LivePreview/EMSEdge can co-exist.
 
 ### Build the Projects
 
@@ -252,3 +218,37 @@ Now install the two design-time packages, `dclIndyCore` and `dclIndyProtocols`, 
 You should get a message listing all the components that have been registered and added to IDE.
 
 _Congratulations! You've got the latest Indy libraries!_
+
+## Important Notes
+
+Here are some important notes to be aware of when updating a shipped version of Indy in various Borland/Embarcadero IDEs.
+
+### Delphi/C++Builder/RADStudio 2009-XE
+
+Embarcadero's DataSnap framework is compiled against the Indy 10 packages that ship with the IDE. Installing a new version of Indy will render DataSnap unusable, as it will not be able to load the Indy packages anymore, and DataSnap cannot be recompiled by end users.  If you need to use DataSnap, then you will need to maintain the original Indy 10 packages for use in DataSnap projects.  You can use a separate installation of Indy 10 for non-DataSnap projects.  This was addressed by Embarcadero in **D/CB/RAD XE2** so Indy 10 upgrades and DataSnap can co-exist.
+
+### Delphi/C++Builder/RADStudio XE2
+
+Up to, and including, **Update 3**, an erroneous dependency on Indy has been identified in Embarcadero's `dclnet160.bpl` package.  Installing a new version of Indy will cause this package to fail to load correctly in the IDE, preventing all contained components (such as `THTTPRIO`, `TXMLDocument`, `TWeb*Dispatcher`, `T*Producer`, `TTcp*`, `TUdp*`), as well as Wizards and Property Editors for them, from appearing at design-time.  The run-time components can still be instantiated dynamically in your run-time code, though!  Embarcadero is aware of the problem, and has already fixed the problem for XE3.  Removing the dependency causes an interface change in `dclnet.dcp`, and Embarcadero does not normally release interface changes in product Updates, however the change is internal to Embarcadero's code only and should not effect end users, so Embarcadero may have included the fix in an XE2 Update.
+
+### Delphi/C++Builder/RADStudio XE2 Update 4
+
+The `DCLIPINDYIMPL160.BPL` package has a link to Indy's `IdHeaderCoderUTF` unit, which does not exist in Indy anymore and was replaced with the `IdHeaderCoderIndy` unit.  Installing a newer version of Indy will cause a linker error in this package.  According to Embarcadero, this package is the only design-time package that should require rebuilding after upgrading Indy with any kind of interface changes or unit list changes.  The source for this package is provided in XE2, users can find it under `$(BDS)\source\indy\implementation`.
+
+**Update**: interface changes have been made to Indy since XE2's release, so Embarcadero's `IndyPeerImpl.pas` unit in this version will no longer compile as-is.  Have a look at this discussion for some of the issues you may run into and how to work around them: http://www.codenewsfast.com/cnf/thread/0/permalink.thr-ng1921q9564, in particular this reply: http://www.codenewsfast.com/cnf/article/1430996872/permalink.art-ng1921q9582.
+
+### Delphi/C++Builder/RADStudio XE3
+
+Embarcadero changed the signature of the `TIdUDPServer.OnUDPRead` event in the bundled copy of Indy 10.  This was done in an attempt to address a slew of related Quality Central bug reports (#88816, #89298, #89662, #92067, #93672, #94969, #97943, #99863, #103088, #104825), to allow the Delphi compiler to generate RTTI that allows the IDE to produce an event handler that is compatible with both Delphi and C++Builder without errors, and without requiring additional RTL/compiler changes (which are actually needed to solve the root cause of the original errors).  Specifically, the `AData` parameter of the `OnUDPRead` event was changed from a Dynamic Array to an Open Array.  Consequently, the parameter signature is now different, which means that pre-existing user code that uses the `OnUDPRead` event in earlier D/CB/RAD versions will no longer work correctly without being updated accordingly.  This change was NOT approved by the Indy development team, and Embarcadero did NOT apply their change to other areas of Indy that are affected by the same issue, such as the `TIdTelnet.OnDataAvailable` and `IdIPMCastClient.OnIPMCastRead` events.  To maintain a single codebase, these changes have been merged into subsequent releases of Indy 10.
+
+**Update**: this was corrected in XE4, allowing the `AData` parameter to be changed back into a dynamic array.
+
+### Delphi/C++Builder/RADStudio XE3 and later
+
+Embarcadero's Metropolis UI LiveTile framework is compiled against the Indy 10 packages that ship with the IDE.  Installing a new version of Indy will render LiveTiles unusable, as it will not be able to load the Indy packages anymore, and LiveTiles cannot be recompiled by end users.  If you need to use LiveTiles then you will need to maintain the original Indy 10 packages for use in LiveTile projects.  You can use a separate installation of Indy 10 for non-LiveTile projects.  This has not been addressed by Embarcadero yet so Indy 10 upgrades and LiveTiles can co-exist.
+
+There have been some reports that when compiling Indy for XE3, the compiler may complain about missing `.OTARES` files.  This is caused by a `{$R *.otares}` statement in the `.DPK` files.  The files that are checked in to Indy's repo do not contain this statement, but apparently the compiler may decide to insert it on its own.  If this happens, just remove the statement and recompile again.  Indy does not use `.OTARES` files.  They are generated by the IDE when it encounters unknown resources while upgrading a project from an older IDE version.
+
+### Delphi/C++Builder/RADStudio 10.1 Berlin and later
+
+Embarcadero's LivePreview and EMSEdge frameworks are compiled against the Indy 10 packages that ship with the IDE. Installing a new version of Indy will render LivePreview/EMSEdge unusable, as they will not be able to load the Indy packages anymore, and they cannot be recompiled by end users.  If you need to use LivePreview/EMSEdge, then you will need to maintain the original Indy 10 packages for use in LivePreview/EMSEdge projects.  You can use a separate installation of Indy 10 for non-LivePreview/EMSEdge projects.  This has not been addressed by Embarcadero yet so Indy 10 upgrades and LivePreview/EMSEdge can co-exist.
