@@ -170,7 +170,7 @@ Lazarus 1.8 and later has a built-in [Online Package Manager](https://wiki.freep
 
 However, if you need to, the instructions for compiling Indy for FreePascal are available at https://wiki.freepascal.org/Indy_with_Lazarus.
 
-## Important Notes
+### Important Notes
 
 There are some important notes concerning older versions of Borland/Embarcadero IDEs:
 
