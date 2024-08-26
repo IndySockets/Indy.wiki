@@ -8,7 +8,7 @@ _Note: Please read the [Important Notes](#important-notes) section before contin
 
 In Indy's repository, the `\Lib` source folder contains command-line `Clean_<version>.cmd` scripts for removing the default Indy installation from the IDE.  Simply execute the appropriate script for your IDE version (with elevated privileges, of course), and the pre-installed binaries will be deleted automatically.
 
-Currently only XE3 and later are supported.  Older versions may come at a later time.
+Currently, cleanup scripts for only XE3 and later are provided.  Scripts for older versions may come at a later time.
 
 ### Manual uninstall ###
 
@@ -152,15 +152,17 @@ With the default Indy library files safely removed from the IDE, get the latest 
 
 For Delphi/C++Builder/RADStudio IDEs, the packages and project groups are named after the [Compiler Package Version](https://docwiki.embarcadero.com/RADStudio/en/Compiler_Versions). For example, RAD Studio 10.2 Tokyo's Package Version is 250, so you would load the `Indy250.groupproj` project group; for XE, you'd load `Indy150.groupproj`.
 
-_Note: this naming convention will be changed in Indy 11 to drop the version numbers from the package names!_
+_Note: this naming convention will be changed in the future to drop the version numbers from the package names!_
 
 _Note: the **SuperCore** package is very outdated and not currently usable. Don't even try to compile or install it, it will not work._
 
-_Note: There was no Delphi/C++Builder **v13**, so do not use the `Indy...130` packages.  For **D/CB/RAD 2009**, use the `Indy...120` packages. For **D/CB/RAD 2010**, use the `Indy...140` packages._
+_Note: there was no Delphi/C++Builder **v13**, so do not use the `Indy...130` packages.  For **D/CB/RAD 2009**, use the `Indy...120` packages. For **D/CB/RAD 2010**, use the `Indy...140` packages._
 
 ### Delphi/RAD Studio
 
 Select the project group in Indy's `\Lib` folder corresponding to your version of Delphi. You can then build and install the packages using the IDE's Project Manager.
+
+_Note: project group files are not provided for every IDE versions. If missing for your version, simply compile and install the individual packages instead, in this order: `IndySystem`, `IndyCore`, `IndyProtocols`, `dclIndyCore`, `dclIndyProtocols`._
 
 For RAD Studio, if the C++ personality is installed, be sure that "Generate All C++ Files" is enabled in the options of each Indy project.  This is needed to produce `.lib` and `.hpp` files for using Indy in C++ projects. Also, make sure that `BCB` is defined in either the IDE's Environment Options, or as a Conditional Define in each Indy package. This is needed to enable workarounds in Indy's source to deal with various C++ compiler issues.
 
