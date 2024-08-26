@@ -8,7 +8,7 @@ _Note: Please read the [Important Notes](#important-notes) section before contin
 
 In Indy's repository, the `\Lib` source folder contains command-line `Clean_<version>.cmd` scripts for removing the default Indy installation from the IDE.  Simply execute the appropriate script for your IDE version (with elevated privileges, of course), and the pre-installed binaries will be deleted automatically.
 
-Currently, cleanup scripts are provided for only XE3 and later.  Scripts for older versions may come at a later time.
+_Note: Currently, cleanup scripts are provided for only XE3 and later.  Scripts for older versions may come at a later time._
 
 ### Manual uninstall ###
 
@@ -45,100 +45,256 @@ The default installed Indy files that come with the IDE are mixed in with other 
 
 For older IDEs, be sure to also check the OS system folders for any Indy binaries.
 
-WARNING: Be careful when using wildcards and deleting files; remove ONLY files related to Indy -- double-check the ones that start with `Id*` to make sure they are not part of a different library. This is where a backup can really come in handy.
+**WARNING**: Be careful when using wildcards and deleting files; remove ONLY files related to Indy -- double-check the ones that start with `Id*` to make sure they are not part of a different library. For example, DO NOT delete `idoc.dcu` and `idispids.dcu`! This is where a backup can really come in handy.
 
 #### Windows 32-bit
 
-* bin\dclIndy*.bpl
-* bin\dclIndy*.jdbg
-* bin\Indy*.bpl
-* bin\Indy*.jdbg
-* lib\win32\debug\Id*.dcu
-* lib\win32\debug\Id*.obj
-* lib\win32\debug\Indy*.dcu
-* lib\win32\debug\Indy*.dcp
-* lib\win32\debug\Indy*.lib
-* lib\win32\release\Id*.dcu
-* lib\win32\release\Id*.obj
-* lib\win32\release\Indy*.dcu
-* lib\win32\release\Indy*.bpi
-* lib\win32\release\Indy*.dcp
-* lib\win32\release\Indy*.lib
-* lib\win32\release\Id*.res
+In `$(BDS)\bin`:
 
-#### Windows 64-bit
+* `Indy*.bpl`
+* `Indy*.jdbg`
+* `dclIndy*.bpl`
+* `dclIndy*.jdbg`
 
-* bin64\Indy*.bpl
-* lib\win64\debug\Id*.dcu
-* lib\win64\debug\Indy*.dcp
-* lib\win64\release\Id*.dcu
-* lib\win64\release\Indy*.dcu
-* lib\win64\release\Indy*.dcp
+In `$(BDS)\lib\win32\debug`:
+
+* `Id*.dcu`
+* `Id*.obj`
+* `Indy*.bpi`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.lib`
+* `Indy*.res`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.obj`
+* `Vcl.Id*.dcu`
+* `Vcl.Id*.obj`
+
+`$(BDS)\lib\win32\release`:
+
+* `Id*.dcu`
+* `Id*.obj`
+* `Id*.res`
+* `Indy*.bpi`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.lib`
+* `Indy*.obj`
+* `Indy*.res`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.obj`
+* `Vcl.Id*.dcu`
+* `Vcl.Id*.obj`
+
+#### Windows 64-bit (legacy)
+
+In `$(BDS)\bin64`:
+
+* `Indy*.bpl`
+* `Indy*.jdbg`
+
+In `$(BDS)\lib\win64\debug`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.bpi`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.res`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
+* `Vcl.Id*.dcu`
+* `Vcl.Id*.o`
+
+In `$(BDS)\lib\win64\release`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Id*.res`
+* `Indy*.a`
+* `Indy*.bpi`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.o`
+* `Indy*.res`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
+* `Vcl.Id*.dcu`
+* `Vcl.Id*.o`
+
+#### Windows 64-bit (modern)
+
+In `$(BDS)\lib\win64x\debug`:
+
+* `Id*.dcu`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.lib`
+
+In `$(BDS)\lib\win64x\release`:
+
+* `Id*.dcu`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.lib`
 
 #### Linux 64-bit
 
-* binlinxu64\bplIndy*.so
-* lib\linux64\debug\id*.dcu
-* lib\linux64\debug\Id*.o
-* lib\linux64\release\id*.dcu
-* lib\linux64\release\Id*.o
-* lib\linux64\release\Indy*.dcp
-* lib\linux64\release\Indy*.o
+In `$(BDS)\binlinxu64`:
+
+* `bplIndy*.so`
+
+In `$(BDS)\lib\linux64\debug`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
+
+In `$(BDS)\lib\linux64\release`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.dcp`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
 
 #### MacOS 64-bit
 
-* binosx64\bplIndy*.dylib
-* lib\osx64\debug\Id*.dcu
-* lib\osx64\debug\Id*.o
-* lib\osx64\debug\Indy*.dcp
-* lib\osx64\debug\Indy*.o
-* lib\osx64\release\Id*.dcu
-* lib\osx64\release\Id*.o
-* lib\osx64\release\Indy*.dcp
-* lib\osx64\release\Indy*.bpi
-* lib\osx64\release\Indy*.o
-* lib\osxarm64\debug\Id*.dcu
-* lib\osxarm64\debug\Id*.o
-* lib\osxarm64\debug\Indy*.dcp
-* lib\osxarm64\debug\Indy*.o
-* lib\osxarm64\release\Id*.dcu
-* lib\osxarm64\release\Id*.o
-* lib\osxarm64\release\Indy*.dcp
-* lib\osxarm64\release\Indy*.bpi
-* lib\osxarm64\release\Indy*.o
+In `$(BDS)\binosx64`:
 
-#### iOS 64-bit
+* `bplIndy*.dylib`
 
-* lib\iosDevice64\debug\Id*.dcu
-* lib\iosDevice64\debug\Id*.o
-* lib\iosDevice64\debug\Indy*.dcp
-* lib\iosDevice64\debug\Indy*.o
-* lib\iosDevice64\release\Id*.dcu
-* lib\iosDevice64\release\Id*.o
-* lib\iosDevice64\release\Indy*.dcp
-* lib\iosDevice64\release\Indy*.o
+In `$(BDS)\lib\osx64\debug`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.dcp`
+* `Indy*.dcu*`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
+
+In `($BDS)\lib\osx64\release`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.bpi`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
+
+In `$(BDS)\lib\osxarm64\debug`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
+
+In `$(BDS)\lib\osxarm64\release`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.bpi`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
+
+#### iOS Device 64-bit
+
+In `$(BDS)\lib\iosDevice64\debug`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
+
+In `$(BDS)\lib\iosDevice64\release`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
+
+#### iOS Simulator 64-bit
+
+In `$(BDS)\lib\iossimarm64\release`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
+
+In `$(BDS)\lib\iossimarm64\debug`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
 
 #### Android 32-bit
 
-* \lib\android\debug\Id*.dcu
-* \lib\android\debug\Id*.o
-* \lib\android\debug\Indy*.dcp
-* \lib\android\debug\Indy*.o
-* \lib\android\release\Id*.dcu
-* \lib\android\release\Id*.o
-* \lib\android\release\Indy*.dcp
-* \lib\android\release\Indy*.o
+In `$(BDS)\lib\android\debug`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
+
+In `$(BDS)\lib\android\release`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
 
 #### Android 64-bit
 
-* \lib\android64\debug\Id*.dcu
-* \lib\android64\debug\Id*.o
-* \lib\android64\debug\Indy*.dcp
-* \lib\android64\debug\Indy*.o
-* \lib\android64\release\Id*.dcu
-* \lib\android64\release\Id*.o
-* \lib\android64\release\Indy*.dcp
-* \lib\android64\release\Indy*.o
+In `$(BDS)\lib\android64\debug`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
+
+In `$(BDS)\lib\android64\release`:
+
+* `Id*.dcu`
+* `Id*.o`
+* `Indy*.dcp`
+* `Indy*.dcu`
+* `Indy*.o`
+* `Fmx.Id*.dcu`
+* `Fmx.Id*.o`
 
 ## Get the latest Indy source
 
