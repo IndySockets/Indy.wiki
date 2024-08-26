@@ -8,7 +8,7 @@ _Note: Please read the [Important Notes](#important-notes) section before contin
 
 In Indy's repository, the `\Lib` source folder contains command-line `Clean_<version>.cmd` scripts for removing the default Indy installation from the IDE.  Simply execute the appropriate script for your IDE version (with elevated privileges, of course), and the pre-installed binaries will be deleted automatically.
 
-Currently, cleanup scripts for only XE3 and later are provided.  Scripts for older versions may come at a later time.
+Currently, cleanup scripts are provided for only XE3 and later.  Scripts for older versions may come at a later time.
 
 ### Manual uninstall ###
 
