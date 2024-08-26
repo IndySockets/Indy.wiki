@@ -318,7 +318,7 @@ _Note: there was no Delphi/C++Builder **v13**, so do not use the `Indy...130` pa
 
 Select the project group in Indy's `\Lib` folder corresponding to your version of Delphi. You can then build and install the packages using the IDE's Project Manager.
 
-_Note: project groups are missing for some IDE versions. If they are missing for your version, simply compile and install the individual packages instead. See the "Build the Projects" section further below._
+_Note: project groups are missing for some IDE versions. If they are missing for your version, simply compile and install the individual packages instead. See the "Build the Projects" section further below.  Feel free to submit any missing project group files._ 
 
 For RAD Studio, if the C++ personality is installed, be sure that "Generate All C++ Files" is enabled in the options of each Indy project.  This is needed to produce `.lib` and `.hpp` files for using Indy in C++ projects. Also, make sure that `BCB` is defined in either the IDE's Environment Options, or as a Conditional Define in each Indy package. This is needed to enable workarounds in Indy's source to deal with various C++ compiler issues.
 
