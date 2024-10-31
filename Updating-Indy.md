@@ -43,7 +43,7 @@ Select each one and click the _Remove_ button.
 
 The default installed Indy files that come with the IDE are mixed in with other library files, so you might want to make a backup of your installation first. Depending on your version of the IDE and whether it supports multiple platforms, there may be several folders under the installation path with files that need to be removed (which will require Administrator rights in modern versions of Windows). The following is a list of the files under the installation path you need to look for and remove.
 
-For older IDEs, be sure to also check the OS system folders for any Indy binaries.
+*For older IDEs, be sure to also check the OS system folders for any Indy binaries!*
 
 **WARNING**: Be careful when using wildcards and deleting files; remove ONLY files related to Indy -- double-check the ones that start with `Id*` to make sure they are not part of a different library. For example, DO NOT delete `idoc.dcu` and `idispids.dcu`! This is where a backup can really come in handy.
 
