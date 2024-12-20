@@ -1,6 +1,6 @@
 Installing Indy from source tends to be complicated to install due to a) preinstalled version of Indy, and b) an emphasis on backwards-compatibility with every version of Delphi (or Lazarus/Free Pascal) ever released.
 
-This page has simplified step-by-step instructions for installing Indy from source on a fresh install of Delphi 12 (installed with the [Offline installer](https://docwiki.embarcadero.com/RADStudio/Athens/en/Offline_Installer) using the [RADStudio_12_2_i_0329_C2CC.iso](https://altd.embarcadero.com/download/radstudio/12.0/RADStudio_12_2_i_0329_C2CC.iso) image and [Indy source on GitHub](https://github.com/IndySockets/Indy) as of 12/20/2024) on Windows 10 x64.
+This page has simplified step-by-step instructions for installing Indy from source on a fresh install of Delphi 12 (installed with the [Offline installer](https://docwiki.embarcadero.com/RADStudio/Athens/en/Offline_Installer) using the [Rad Studio, Delphi, C__ Builder 12.2 inline ISO RADStudio_12_2_i_0329_C2CC.iso](https://my.embarcadero.com/#downloadDetail/1842) image and [Indy source on GitHub](https://github.com/IndySockets/Indy) as of 12/20/2024) on Windows 10 x64.
 
 The basic steps can probably be adapted for other versions of Delphi.
 
