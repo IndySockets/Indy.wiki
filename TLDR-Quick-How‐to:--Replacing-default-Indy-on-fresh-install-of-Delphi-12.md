@@ -9,7 +9,7 @@ The basic steps can probably be adapted for other versions of Delphi.
 1. `cd \Prog` (or whatever your preferred folder is to hold the Indy source folder that will be created)
 1. `git clone https://github.com/IndySockets/Indy`  (assumes that git.exe is installed and is in the path)
 1. `cd Indy/Lib`
-1. `Clean_Athens.cmd`  (removes default install of Indy
+1. `Clean_Athens.cmd`  (removes default install of Indy)
 1. `Fullc_Athens.bat`  (rebuilds Indy.  May be optional, as the resulting .bpl files aren't easily used, but will progamatically build the source and report any errors)
 1. Note output:  *.bpl files saved in C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl but get moved to C:\Prog\Indy\C29\Win32\Release
 
