@@ -10,8 +10,8 @@ The basic steps can probably be adapted for other versions of Delphi.
 1. `git clone https://github.com/IndySockets/Indy`  (assumes that git.exe is installed and is in the path)
 1. `cd Indy/Lib`
 1. `Clean_Athens.cmd`  (removes default install of Indy
-1. `Fullc_Athens.bat`  (rebuilds Indy.  May be optional, as the resulting .bpl files aren't easily used)
-1. Note output:  *.bpl files saved in C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl but gets moved to C:\Prog\Indy\C29\Win32\Release
+1. `Fullc_Athens.bat`  (rebuilds Indy.  May be optional, as the resulting .bpl files aren't easily used, but will progamatically build the source and report any errors)
+1. Note output:  *.bpl files saved in C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl but get moved to C:\Prog\Indy\C29\Win32\Release
 
 1. Launch Delphi
 1. Note error / confirm dialog:  Can't load package c:\program files (x86)\embarcadero\studio\23.0\Bin\LivePreview290.bpl  (click No to prevent this error in the future)
