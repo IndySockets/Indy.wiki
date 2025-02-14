@@ -11,4 +11,6 @@ Indy 9
 Indy 10
 
 - http://e-iter.net/Knowledge/Indy10/frames.html
+- https://jachguate.github.io/indydocs/html/frames.html?frmname=topic&frmfile=index.html
+- https://github.com/jachguate/indydocs
 - https://web.archive.org/web/20200729001149/http://www.indyproject.org/docsite/html
