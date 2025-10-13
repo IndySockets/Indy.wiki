@@ -1,6 +1,6 @@
 ## Uninstalling the default Indy library from Delphi/C++Builder/RADStudio IDEs
 
-When installing the IDE, the Indy library is pre-installed automatically. However, it usually won't be the absolute latest version, as this repository is constantly being updated. To upgrade to the latest code, you first need to uninstall the default version of Indy.
+When installing the IDE, the Indy library is pre-installed automatically. However, it usually won't be the absolute latest version available at the time, as this repository is constantly being updated. To upgrade to the latest code, you first need to uninstall the default version of Indy.
 
 _Note: Please read the [Important Notes](#important-notes) section before continuing!_
 
