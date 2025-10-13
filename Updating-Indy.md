@@ -39,7 +39,11 @@ There might be a third one as well:
 
 Select each one and click the _Remove_ button.
 
-### Remove the files
+### Remove the Source Files from the IDE
+
+Remove or Rename the `\source\indy`, `\source\indy10` and `\source\indyImpl` subfolders of the installation path.
+
+### Remove the Binary Files from the IDE
 
 The default installed Indy files that come with the IDE are mixed in with other library files, so you might want to make a backup of your installation first. Depending on your version of the IDE and whether it supports multiple platforms, there may be several folders under the installation path with files that need to be removed (which will require Administrator rights in modern versions of Windows). The following is a list of the files under the installation path you need to look for and remove (*paths may vary depending on IDE version*).
 
