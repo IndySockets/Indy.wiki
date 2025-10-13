@@ -41,7 +41,7 @@ Select each one and click the _Remove_ button.
 
 ### Remove the Source Files from the IDE
 
-Remove or Rename the `\source\indy`, `\source\indy10` and `\source\indyImpl` subfolders of the installation path.
+In the `\source` subfolder of the installation path, remove or rename the `indy`, `indy10` and `indyImpl` subfolders.  Or, at least, just update the IDE's search paths to not refer to these subfolders anymore.
 
 ### Remove the Binary Files from the IDE
 
@@ -302,7 +302,7 @@ In `$(BDS)\lib\android64\release`:
 
 ## Get the latest Indy source
 
-With either automated or manual uninstall, you may notice that the Indy source code that comes with the IDE is still there; you can rename it, remove it, or just leave it there -- it won't cause any problems. However, you should make sure those source folders are removed from the IDE's Search path -- you don't want to inadvertently pull up the wrong version of the Indy source once you have a newer version installed elsewhere.
+With either automated or manual uninstall, you may notice that the Indy source code that comes with the IDE is still there; you can rename it, remove it, or just leave it there -- it won't cause any problems. However, you should make sure those source folders are removed from the IDE's Search paths -- you don't want to inadvertently pull up the wrong version of the Indy source once you have a newer version installed elsewhere.
 
 With the default Indy library files safely removed from the IDE, get the latest code from GitHub. The easiest way is to `git clone` the library to a new folder; that way you can easily keep the library updated later as bug fixes and enhancements are made.
 
