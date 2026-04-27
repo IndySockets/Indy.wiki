@@ -4,13 +4,15 @@ One of those files, a .zip of the [HTML Help](https://github.com/user-attachment
 
 Archives of Indy's online documentation are also available:
 
+<!--
 Indy 9
 
 - http://e-iter.net/Knowledge/Indy9/ (click on the `Index` at the top of the page)
+-->
 
 Indy 10
 
-- http://e-iter.net/Knowledge/Indy10/frames.html
+<!-- - http://e-iter.net/Knowledge/Indy10/frames.html -->
 - https://jachguate.github.io/indydocs/html/frames.html
 - https://github.com/jachguate/indydocs
 - https://web.archive.org/web/20200729001149/http://www.indyproject.org/docsite/html
